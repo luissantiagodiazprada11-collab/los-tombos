@@ -2655,7 +2655,7 @@ function showHome() {
     </div>
     <div class="conts">${cards.join('') || '<div class="cont empty"><div><small>Tu progreso</small><b>Todavía no hay partidas</b><span>Todo se guarda solo, incluso si cierras el juego en medio de un turno.</span></div></div>'}
       <div class="cont song"><div><small>Tu música de fondo</small><b data-songname>Ninguna escogida</b><span data-songnone>Escoge una canción de tu dispositivo y suena mientras juegas. Se queda guardada aquí.</span></div><div class="btns"><button class="btn y" data-h="song"><span data-songnone>Elegir canción</span><span data-songhas>Cambiar canción</span></button></div></div>
-      <div class="cont news"><div><small>Novedades · versión 4</small><b>Probada por bots jugadores</b><ul><li>Doña Rosa y el señor Gill, personajes que vuelven a llamar</li><li>Persecuciones en vivo, emergencias mayores en las finales y tres finales distintos</li><li>Bromas más difíciles de pillar, auxilios que salvan tiempo y consejos del supervisor</li></ul></div></div></div>
+      <div class="cont news"><div><small>Novedades · versión 5</small><b>Más bonito y con más corazón</b><ul><li>La ciudad prende las luces de noche, atardeceres, relámpagos, humo y llamas</li><li>Escenas de historia con retratos y tres finales, y la gente te deja mensajes</li><li>Pon tu propia canción de fondo desde tu dispositivo</li></ul></div></div></div>
     <p class="foot">Mapas reales de © colaboradores de OpenStreetMap. Juego hecho con cariño para practicar como operador de emergencias.</p></div>`;
   sc.onclick = e => { const b = e.target.closest('[data-h]'); if (!b) return; SFX.click(); ac(); const a = b.dataset.h;
     if (a === 'resume') restoreShift(snap);
