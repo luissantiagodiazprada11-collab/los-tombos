@@ -36,4 +36,13 @@ Se armaron bots que juegan solos (experto, promedio y novato) y jugaron más de 
 - Más tiempo para incendios y emergencias médicas, camiones y ambulancias un poco más rápidos.
 - Panel de llamada más limpio en celular y portátil.
 
+## Versión 5 (lo visual y lo emocional)
+
+- De noche se prenden las ventanas, los postes y los faros; atardecer dorado, relámpagos con trueno, humo y llamas en los incendios, reflector del helicóptero.
+- Efectos al resolver o fallar, latido cuando se salva una vida, confeti en turnos perfectos y ascensos.
+- Pantalla de carga, transiciones, tarjeta de inicio de cada turno y números animados en el reporte.
+- Escenas de historia con retratos: el primer día, la Noche de velitas, la despedida de León XIII, la gran nevada y tres finales.
+- Doña Rosa y el señor Gill con retrato propio cuando llaman; la jefa comenta tu turno y la gente te deja mensajes de gratitud.
+- Tu canción de fondo: escoges una canción de tu dispositivo y queda guardada solo en tu navegador (el juego no trae ni publica canciones).
+
 Mapas: © colaboradores de OpenStreetMap (ODbL).
