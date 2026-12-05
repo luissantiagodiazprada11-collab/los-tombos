@@ -23,4 +23,17 @@ Teclas: Espacio contestar · 1-9 preguntas · D despachar · B broma · R repeti
 
 Funciona en computador y en celular.
 
+## Versión 4 (probada por bots)
+
+Se armaron bots que juegan solos (experto, promedio y novato) y jugaron más de 300 turnos en las dos ciudades y las tres carreras completas. Con esos datos se cambió:
+
+- Personajes que vuelven a llamar: Doña Rosa en León XIII y el señor Gill en Surrey.
+- Persecuciones en vivo, emergencias mayores en las finales y tres finales distintos según las estrellas.
+- Bromas más difíciles de detectar (direcciones que no existen, risas de fondo, respuestas absurdas) y llamadas reales de gente que se ríe de los nervios.
+- Primeros auxilios bien dados estabilizan al paciente y dan más tiempo.
+- Las metas del día siempre tienen oportunidades reales de cumplirse.
+- Nota del turno de 0 a 100, consejos del supervisor, multas por fallas y refuerzos si un día se repite mucho.
+- Más tiempo para incendios y emergencias médicas, camiones y ambulancias un poco más rápidos.
+- Panel de llamada más limpio en celular y portátil.
+
 Mapas: © colaboradores de OpenStreetMap (ODbL).

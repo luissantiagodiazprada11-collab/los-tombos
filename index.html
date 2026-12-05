@@ -217,6 +217,8 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 @media (max-height:520px) and (pointer:coarse){
   .sheet,#pCall{left:auto;right:0;width:min(440px,62vw);top:var(--topH);max-height:none;border-radius:16px 0 0 0;transform:translateX(105%)}
   .ringBanner{right:auto;width:min(460px,calc(100% - 70px))}
+  body[data-tab]:not([data-tab=""]) .ringBanner{display:block;width:auto;right:calc(min(440px,62vw) + 8px)}
+  body[data-tab]:not([data-tab=""]) .ringBanner .t small{display:none}
   .selCard{right:auto;width:min(420px,calc(100% - 70px))}
   .toasts{top:12px}
 }
@@ -262,6 +264,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 .cont span{color:var(--mute);font-size:13.5px}
 .cont .btns{margin-top:0}.cont .btns .btn{min-height:42px;font-size:16px;padding:0 14px}
 .cont.empty{opacity:.85}
+.cont.news ul{margin:4px 0 0;padding-left:18px;color:#c5d3e2;font-size:13.5px}.cont.news li{margin:2px 0}
 .foot{grid-column:1/-1;color:#6f8299;font-size:12px;margin:0}
 @media(max-width:860px){.homeIn{grid-template-columns:1fr;align-content:start}.screen.home{background:rgba(6,11,20,.88)}}
 /* ciudades */
@@ -310,6 +313,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 .facts{display:flex;flex-wrap:wrap;gap:8px}.facts>div{background:#0b1423;border:1px solid var(--line);border-radius:10px;padding:5px 11px}.facts small{display:block;color:var(--mute);font-size:11.5px}.facts b{font:700 16px var(--cond);display:flex;gap:5px;align-items:center}
 .goals{margin:0;padding:0;list-style:none;display:grid;gap:6px}.goals li{background:#0b1423;border:1px solid var(--line);border-radius:10px;padding:8px 12px 8px 34px;position:relative}.goals li::before{content:"";position:absolute;left:12px;top:50%;width:12px;height:12px;margin-top:-6px;border:2px solid var(--cityA);border-radius:4px}
 .pill{font:700 13px var(--cond);border-radius:999px;padding:2px 9px;vertical-align:4px}.pill.fin{background:#4a2414;color:#ffb38a}
+.helpbox{background:#10283a;border:1px solid #2f6fa8;color:#cfe6ff;border-radius:12px;padding:10px 14px;margin-bottom:12px}
 .warnbox{background:#2a1c10;border:1px solid #6a4417;color:#ffd7a0;border-radius:12px;padding:10px 14px;margin-bottom:12px}
 .shopg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .item{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
@@ -362,6 +366,16 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 .setrow input[type=checkbox]{width:22px;height:22px;accent-color:var(--cityA)}
 .pauseOv{position:fixed;inset:var(--topH) 0 0 0;background:rgba(5,9,16,.55);z-index:40;display:grid;place-items:center;font:800 clamp(32px,6vw,54px) var(--cond);letter-spacing:2px;cursor:pointer}
 .pauseOv small{display:block;font:500 16px Barlow,sans-serif;color:var(--mute);letter-spacing:0;text-align:center}
+.ringMini{margin:2px 12px 6px;display:flex;align-items:center;gap:8px;background:#2a2410;border:1px solid #5a4a1a;border-radius:10px;padding:6px 10px;font:600 15px var(--cond);color:#ffe08a}
+.ringMini svg{flex:none;width:16px;height:16px}.ringMini small{margin-left:auto;color:var(--mute);font:500 12px Barlow,sans-serif;white-space:nowrap}
+.notaRow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;margin:12px 0}
+.nota{background:#0c1626;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px}
+.nota small{color:var(--mute);font-size:12px}.nota b{font:800 54px/1 var(--cond);color:var(--cityA)}.nota span{color:var(--mute);font-size:13px}
+.tips{background:#0c1626;border:1px solid var(--line);border-left:3px solid var(--cityA);border-radius:14px;padding:8px 14px}
+.tips h3{margin:2px 0 6px!important}.tips p{margin:0 0 6px!important;font-size:14px}
+@media(max-width:600px){.notaRow{grid-template-columns:1fr}.nota{flex-direction:row;gap:8px;justify-content:flex-start}.nota b{font-size:40px}}
+@media (max-width:430px){.ulist{grid-template-columns:1fr!important}}
+@media (max-height:760px) and (min-width:821px){.tr{max-height:112px;min-height:70px}.radio div{font-size:12.5px;padding:4px 8px}}
 body:not(.playing) .top,body:not(.playing) .side,body:not(.playing) #pUnits,body:not(.playing) .legend,body:not(.playing) .mapctl,body:not(.playing) .radio,body:not(.playing) .tabbar,body:not(.playing) .ringBanner,body:not(.playing) .selCard{display:none!important}
 body:not(.playing) .app{height:100dvh;display:grid;grid-template-columns:1fr;grid-template-rows:1fr}
 body:not(.playing) .mapwrap{grid-column:1;grid-row:1;position:relative;inset:auto}
@@ -686,18 +700,44 @@ const SCEN_LEON = [
   open:['Aló, en la estación de TransMilenio se están peleando unos manes.', '¡Ayuda, en la estación hay un robo y se armó una pelea!'],
   a:{que:'Uno se coló y le robó la billetera a un señor, se agarraron.', cuan:['Ya hay como ocho metidos en la pelea.', {p:1}], her:'El señor tiene un raspón, nada grave.', desc:['El ladrón tiene buzo rojo y gorra.', 'desc']},
   ok:'La Policía controló la situación en la estación.', fail:'El ladrón escapó entre la gente.'},
- {k:'broma1', t:'Reporte extraño', cat:'orden', prank:true, pr:3, need:{p:1}, w:[1,2], time:120, work:6, place:'park', v:'m',
-  open:['Aló, sí, ¿policía? Es que hay un dinosaurio en el parque... jajaja.', 'Buenas, quería reportar que hay un marciano en la cancha... no, en serio, jaja.'],
-  a:{que:'Que sí, que es verde y grandote... jajaja, no aguanto.', her:'Ay, sí, se comió a mi profe jajaja.', arm:'Tiene una pistola láser, parce.', cuan:'Somos cinco, digo, uno, digo... ¡jajaja!', desc:'Es como Barney pero más feo.'}},
- {k:'broma2', t:'Robo dudoso', cat:'crimen', prank:true, pr:3, need:{p:1}, w:[1,2], time:120, work:6, place:'addr', v:'m',
-  open:['Señor policía, me robaron... eh... me robaron la tarea.', 'Aló, ¿bomberos? Mi gato se subió al techo... de la luna, jaja.'],
-  a:{que:'Bueno, mentiras, no me robaron nada, era para ver si contestaban.', her:'Nooo, nadie, estamos súper bien jaja.', cuan:'Estamos con los parceros aquí riéndonos.'}},
- {k:'broma3', t:'Incendio sospechoso', cat:'fuego', prank:true, pr:3, need:{f:1}, w:[1,1], time:120, work:6, place:'addr', v:'f',
-  open:['¡Bomberos! ¡Se está quemando... mi corazón por usted! Jajaja.', 'Aló, hay un incendio... en la cancha, porque el equipo está en llamas, jaja.'],
-  a:{que:'Era chiste, uy no, qué oso.', her:'Jaja, no, nadie.', atrap:'Atrapado en la friendzone, jaja.'}},
- {k:'broma4', t:'Emergencia dudosa', cat:'medico', prank:true, pr:3, need:{a:1}, w:[1,1], time:120, work:6, place:'addr', v:'m',
-  open:['Aló, necesito una ambulancia urgente porque... me duele el corazón desde que me dejó la novia, jajaja.', 'Buenas, ¿me manda una ambulancia? Es que me cayó mal el tamal.'],
-  a:{que:'No, pues, la tusa está tenaz, jaja.', resp:'Respiro, respiro, ¡pero de amor! Jajaja.', edad:'Tengo la edad de la punzada, jaja.'}}
+ {k:'broma1', t:'Persona sospechosa', cat:'orden', prank:true, pr:3, need:{p:1}, w:[1,2], time:120, work:6, place:'park', v:'m',
+  open:['Aló, policía, hay un man muy raro rondando el parque con una maleta.', 'Buenas, quiero reportar a un tipo sospechoso en la cancha, lleva rato ahí parado.'],
+  a:{que:'Está mirando a la gente que pasa, muy raro, como esperando a alguien.', desc:'Es alto, verde... digo, de chaqueta verde. Y tiene antenas. No, una gorra.', arm:'¿Armas? Eh... sí, una espada láser. Bueno, un palo.', cuan:'Uno. Bueno, dos. No sé, ¿cuántos quiere que sean?', her:'No, que yo sepa nadie.'}},
+ {k:'broma2', t:'Robo en vivienda', cat:'crimen', prank:true, pr:3, need:{p:1}, w:[1,2], time:120, work:6, place:'addr', v:'m',
+  open:['Señor agente, se me metieron a robar a la casa, ¡venga rápido!', 'Aló, policía, unos ladrones se acaban de llevar todo de mi casa.'],
+  a:{que:'Se llevaron la nevera, el televisor, el perro, el carro... y la casa también.', cuan:'Fueron como veinte ladrones, todos con capa y antifaz.', her:'No, nadie herido. Bueno, mi orgullo.', arm:'Tenían pistolas de agua, creo.', desc:'Todos iguales, todos con la misma capa.'}},
+ {k:'broma3', t:'Humo en una casa', cat:'fuego', prank:true, pr:3, need:{f:1}, w:[1,1], time:120, work:6, place:'addr', v:'f',
+  open:['Bomberos, está saliendo mucho humo de la casa del vecino.', 'Aló, hay humo saliendo por una ventana aquí en la cuadra.'],
+  a:{que:'El humo es de colores, morado y verde, muy bonito la verdad.', atrap:'Sí, el vecino está atrapado... en el baño, desde hace una hora.', her:'No, nadie herido.', cuan:'Aquí estamos todos mirando el humo de colores.'}},
+ {k:'broma4', t:'Persona enferma', cat:'medico', prank:true, pr:3, need:{a:1}, w:[1,1], time:120, work:6, place:'addr', v:'m',
+  open:['Necesito una ambulancia, mi amigo no se siente nada bien.', 'Aló, mande una ambulancia, aquí hay un muchacho mal.'],
+  a:{que:'Es que se comió quince empanadas en un concurso. Y ganó.', resp:'Sí, respira, y está pidiendo otra empanada.', edad:'Tiene dieciséis... no, cuarenta. No, dieciséis.', cron:'Es alérgico a hacer tareas.'}},
+ {k:'nervioso', t:'Choque contra un poste', cat:'transito', pr:2, need:{p:1, a:1}, w:[2,2], rain:1.5, time:95, work:12, place:'avenida', v:'m', panic:0.2,
+  open:['Jaja, perdón, es que estoy muy nervioso... ¡un carro se estrelló contra un poste aquí!', 'Ay, jeje, disculpe, me da risa de los nervios: un taxi se chocó contra un poste.'],
+  a:{que:'El carro quedó doblado contra el poste, el conductor está adentro quejándose.', her:'Sí, el señor tiene la frente rota y sangra.', atrap:'No, ya se bajó solo, pero está mareado.', veh:'Es solo un carro.'},
+  ok:'La patrulla manejó el tránsito y la ambulancia atendió al conductor.', fail:'El conductor herido no recibió atención a tiempo.'},
+ {k:'persecucion', t:'Moto robada en fuga', cat:'crimen', pr:1, need:{p:1}, w:[2,2], time:80, work:6, place:'avenida', v:'m', flee:true, fleeNow:true,
+  open:['¡Policía! ¡Unos tipos me acaban de robar la moto y van volados por la avenida!', '¡Me raparon la moto a punta de cuchillo, se van en ella ahora mismo!'],
+  a:{que:'Me cerraron, me mostraron un cuchillo y se llevaron la moto. Van huyendo.', desc:['Moto negra, van dos, el de atrás con casco rojo.', 'desc'], huida:['Se fueron hacia la Autopista Sur.', 'huida'], arm:['El de atrás tenía un revólver.', {p:1}], her:'No, solo me empujaron.', cuan:'Dos tipos.'},
+  ok:'Los ladrones fueron capturados y la moto volvió a su dueño.', fail:'Los ladrones se perdieron con la moto.'},
+ {k:'mayorL', t:'Incendio en bodega de pólvora', cat:'fuego', pr:1, need:{f:1, a:1, p:1}, w:[0,0], time:180, work:20, place:'shop', v:'m', fire:true, life:true, hosp:true, panic:0.5, major:true,
+  comp:[0.6, 'a', 'Bomberos: hay más heridos por las explosiones, necesitamos otra ambulancia.'],
+  open:['¡Central, se está quemando una bodega de pólvora y hay explosiones!', '¡Ayuda! ¡Explotó la bodega de voladores, hay fuego por todos lados!'],
+  a:{que:'Empezó a explotar la pólvora guardada y el fuego se pasó al techo.', atrap:['Hay dos trabajadores todavía adentro.', {f:1}], her:['Sí, hay gente quemada en la calle.', {a:1}], cuan:['Se está juntando muchísima gente a mirar, es peligroso.', {p:1}]},
+  ok:'Los bomberos controlaron la bodega y no hubo muertos. Gran trabajo, central.', fail:'La bodega explotó y el fuego se extendió a varias casas.'},
+ {k:'rosa1', t:'Doña Rosa se cayó', cat:'medico', pr:2, need:{a:1}, w:[0,0], time:120, work:10, place:'addr', v:'f', aid:'caida', story:'rosa',
+  open:['Aló, mijo, habla Rosa, la de la tienda de la esquina. Me caí en el patio y no me puedo parar.'],
+  a:{que:'Me resbalé con el agua del patio, mijo, y caí sentada.', resp:'Estoy consciente, gracias a Dios, pero me duele mucho la cadera.', edad:'Setenta y ocho añitos, mijo.', cron:'Soy hipertensa, tomo pastillas para la tensión.', her:'Me raspé el brazo, pero lo que más duele es la cadera.'},
+  ok:'Doña Rosa: ¡Dios le pague, mijo! Usted es un ángel. Ya me llevan al médico.', fail:'Doña Rosa pasó mucho tiempo en el piso esperando ayuda.'},
+ {k:'rosa2', t:'Robaron al nieto de Doña Rosa', cat:'crimen', pr:2, need:{p:1}, w:[0,0], time:95, work:9, place:'school', v:'f', flee:true, story:'rosa',
+  open:['Mijo, soy Rosa otra vez. A mi nieto Kevin le robaron el celular saliendo del colegio.'],
+  a:{que:'Dos muchachos lo rodearon y le quitaron el celular. Kevin está asustado.', desc:['Uno con buzo gris y el otro en bicicleta roja.', 'desc'], huida:['Se fueron por la calle de la cancha, hacia abajo.', 'huida'], her:'No, gracias a Dios no le hicieron nada.', arm:'Kevin dice que no vio armas.', cuan:'Eran dos.'},
+  ok:'Doña Rosa: ¡Recuperaron el celular de Kevin! Le voy a guardar unos tamales, mijo.', fail:'Los muchachos se volaron con el celular de Kevin.'},
+ {k:'rosa3', t:'Volador en el techo de la vecina', cat:'fuego', pr:1, need:{f:1}, w:[0,0], time:120, work:14, place:'addr', v:'f', fire:true, story:'rosa',
+  comp:[0.5, 'a', 'Bomberos: la vecina se quemó la mano tratando de apagar el fuego, manden ambulancia.'],
+  open:['¡Mijo, es Rosa! Los muchachos tiraron un volador y se prendió el techo de la vecina.'],
+  a:{que:'El volador cayó en el techo de zinc y se prendieron unas tablas.', atrap:'No, ya todos salieron a la calle.', her:'Todavía no, pero la vecina quiere apagarlo con baldes.', cuan:'Toda la cuadra está afuera.'},
+  ok:'Doña Rosa: ¡Ya apagaron el fuego! Mijo, usted es el orgullo de León XIII.', fail:'El fuego del techo pasó a la casa de al lado.'}
 ];
 
 // ===== Llamadas de Surrey (en español) =====
@@ -822,15 +862,40 @@ const SCEN_SURREY = [
   open:['Hola, me quemé con aceite hirviendo cocinando.', 'Mi hermano se echó el agua de la olla encima.'],
   a:{que:'Se volteó la olla y el aceite le cayó en el brazo.', resp:'Sí, está consciente, le duele mucho.', edad:'Tiene 30 años.'},
   ok:'Los paramédicos atendieron la quemadura.', fail:'La quemadura se complicó por la demora.'},
- {k:'bromaS1', t:'Reporte extraño', cat:'orden', prank:true, pr:3, need:{p:1}, w:[1,2], time:120, work:6, place:'park', v:'m',
-  open:['Hola, ¿policía? Hay un alce gigante bailando en el parque... jajaja.', 'Quiero reportar que el SkyTrain me miró feo, jaja.'],
-  a:{que:'Que sí, que baila salsa, jajaja.', her:'Solo mi orgullo, jaja.', arm:'Tiene cuernos, ¿eso cuenta?', cuan:'Uno, digo, mil, jajaja.', desc:'Grande, café... ¡y con gafas de sol! jaja.'}},
- {k:'bromaS2', t:'Emergencia dudosa', cat:'medico', prank:true, pr:3, need:{a:1}, w:[1,1], time:120, work:6, place:'addr', v:'m',
-  open:['Hola, necesito una ambulancia porque se me acabó el wifi, jajaja.', 'Mande paramédicos, me duele la cabeza de tanta tarea, jaja.'],
-  a:{que:'Era un chiste, no pasa nada, jaja.', resp:'Respiro perfecto, jaja.', edad:'Tengo trece... digo, treinta, jaja.'}},
- {k:'bromaS3', t:'Incendio dudoso', cat:'fuego', prank:true, pr:3, need:{f:1}, w:[1,1], time:120, work:6, place:'addr', v:'f',
-  open:['¡Bomberos! Mi mixtape está en llamas, jajaja.', 'Hay fuego... en mi corazón, jaja, perdón.'],
-  a:{que:'Era un chiste, uy, qué oso.', atrap:'Atrapado en la tarea, jaja.', her:'No, nadie.'}}
+ {k:'bromaS1', t:'Animal peligroso', cat:'orden', prank:true, pr:3, need:{p:1}, w:[1,2], time:120, work:6, place:'park', v:'m',
+  open:['Hola, hay un oso enorme caminando por el parque, ¡manden a alguien!', 'Policía, hay un animal salvaje gigante cerca de los columpios.'],
+  a:{que:'Está haciendo yoga al lado de los columpios, muy concentrado.', desc:'Grande, café... y con gafas de sol y gorra.', cuan:'Uno. O mil. Es difícil contar osos.', her:'Nadie, el oso es muy educado.', arm:'Tiene garras, ¿eso cuenta?'}},
+ {k:'bromaS2', t:'Persona desmayada', cat:'medico', prank:true, pr:3, need:{a:1}, w:[1,1], time:120, work:6, place:'addr', v:'m',
+  open:['Necesito paramédicos, mi hermano se desmayó en la sala.', 'Hola, mande una ambulancia, alguien se desmayó aquí.'],
+  a:{que:'Se desmayó cuando vio la nota de matemáticas en el portal del colegio.', resp:'Sí, ya despertó y está jugando videojuegos.', edad:'Tiene trece... digo, treinta.', cron:'Sufre de mucha pereza.'}},
+ {k:'bromaS3', t:'Fuego en un garaje', cat:'fuego', prank:true, pr:3, need:{f:1}, w:[1,1], time:120, work:6, place:'addr', v:'f',
+  open:['Hay fuego en un garaje de mi calle, manden bomberos.', 'Hola, veo llamas en el garaje del vecino.'],
+  a:{que:'Bueno, el fuego es en la pantalla del televisor, es un video de chimenea.', atrap:'Sí, mi primo, atrapado en un videojuego.', her:'No, nadie.', cuan:'Solo yo y el video de la chimenea.'}},
+ {k:'nerviosoS', t:'Atropello en un parqueadero', cat:'transito', pr:2, need:{p:1, a:1}, w:[2,2], rain:1.5, snow:1.5, time:95, work:12, place:'mall', v:'f', panic:0.2,
+  open:['Jaja, perdón, me río de los nervios... ¡un carro atropelló a un señor en el parqueadero!', 'Ay, jeje, disculpe, estoy temblando: una camioneta golpeó a alguien saliendo del parqueadero.'],
+  a:{que:'La camioneta iba en reversa y no lo vio. El señor está en el piso.', her:'Sí, el señor se queja de la pierna, no se puede parar.', atrap:'No, está en el piso al lado del carro.', veh:'Solo una camioneta.'},
+  ok:'La ambulancia atendió al peatón y la Policía tomó el reporte.', fail:'El peatón herido esperó demasiado en el frío.'},
+ {k:'persecucionS', t:'Carro robado en fuga', cat:'crimen', pr:1, need:{p:1}, w:[2,2], time:80, work:6, place:'fuel', v:'m', flee:true, fleeNow:true,
+  open:['¡Me robaron el carro en la gasolinera y se van ahora mismo por la avenida!', '¡Alguien se subió a mi carro mientras pagaba y arrancó!'],
+  a:{que:'Dejé el carro prendido, un tipo se subió y arrancó a toda velocidad.', desc:['Es un sedán gris, placa que empieza por SV.', 'desc'], huida:['Se fue hacia la King George, rumbo al sur.', 'huida'], arm:'No vi armas.', her:'No, nadie herido, solo el susto.', cuan:'Uno solo, con capota negra.'},
+  ok:'El carro fue recuperado y el conductor quedó detenido.', fail:'El carro robado se perdió en la autopista.'},
+ {k:'mayorS', t:'Choque múltiple por la nevada', cat:'transito', pr:1, need:{p:1, a:1, f:1}, w:[0,0], snow:3, time:180, work:20, place:'avenida', v:'m', life:true, hosp:true, panic:0.5, major:true,
+  comp:[0.6, 'a', 'Paramédicos: hay más heridos de lo que pensábamos, manden otra ambulancia.'],
+  open:['¡911! ¡Hay un choque de muchos carros, se están estrellando uno tras otro por el hielo!', '¡Se chocaron como seis carros en la avenida, es un desastre!'],
+  a:{que:'Un carro frenó en el hielo y los de atrás se fueron encima, uno tras otro.', veh:['Son como seis carros, uno montado sobre otro.', {p:1}], atrap:['Hay una señora atrapada en un carro aplastado.', {f:1}], her:['Varios heridos, un señor sangra mucho de la cabeza.', {a:1}], cuan:'Mucha gente se bajó de los carros, está muy peligroso.'},
+  ok:'Todos los heridos fueron atendidos y la avenida se reabrió. Gran trabajo, central.', fail:'Más carros se estrellaron y hubo heridos graves.'},
+ {k:'gill1', t:'Robo en la tienda del señor Gill', cat:'crimen', pr:2, need:{p:1}, w:[0,0], time:95, work:10, place:'shop', v:'m', flee:true, story:'gill',
+  open:['Hola, habla el señor Gill, de la tienda de la esquina en Whalley. Un muchacho acaba de robarme la caja.'],
+  a:{que:'Me pidió cigarrillos, saltó el mostrador y se llevó la plata de la caja.', desc:['Chaqueta azul de capota y tenis blancos. Tiene una cicatriz en la ceja.', 'desc'], huida:['Salió corriendo hacia la estación del SkyTrain.', 'huida'], arm:'Me pareció ver un destornillador.', her:'No, estoy bien, solo asustado.', cuan:'Uno solo.'},
+  ok:'Señor Gill: ¡Gracias, operador! Pase cuando quiera, el chai corre por mi cuenta.', fail:'El ladrón se escapó con la plata de la tienda del señor Gill.'},
+ {k:'gill2', t:'La esposa del señor Gill se resbaló', cat:'medico', pr:2, need:{a:1}, w:[0,0], snow:2, time:120, work:10, place:'addr', v:'m', aid:'caida', story:'gill',
+  open:['Operador, soy Gill otra vez. Mi esposa se resbaló en el hielo de la entrada y no se puede levantar.'],
+  a:{que:'Salió a echar sal en la entrada y se cayó de espaldas.', resp:'Está consciente pero le duele mucho la muñeca y la espalda.', edad:'Tiene sesenta y nueve años.', cron:'Tiene diabetes, se controla con pastillas.', her:'Se golpeó la muñeca, está hinchada.'},
+  ok:'Señor Gill: Mi esposa ya está en el hospital y está bien. Usted siempre llega, operador.', fail:'La señora pasó demasiado tiempo en el frío esperando ayuda.'},
+ {k:'gill3', t:'El señor Gill reporta un carro en la zanja', cat:'transito', pr:1, need:{a:1}, w:[0,0], snow:3, time:150, work:14, place:'avenida', v:'m', life:true, story:'gill',
+  open:['¡Operador, es Gill! Un carro se salió de la vía por la nieve y cayó en la zanja. Yo estoy aquí ayudando.'],
+  a:{que:'El carro dio vueltas y quedó de lado en la zanja, con las luces prendidas.', atrap:['Sí, el conductor no puede abrir la puerta.', {f:1}], her:'Está consciente pero dice que le duele el pecho.', veh:'Solo un carro.', cuan:'El conductor y yo, que me detuve a ayudar.'},
+  ok:'Señor Gill: ¡Lo sacaron! Gracias por todo, operador. Surrey tiene suerte de tenerlo.', fail:'El conductor atrapado pasó demasiado tiempo en el frío.'}
 ];
 
 // ===== Eventos en el mapa (sin llamada) =====
@@ -872,13 +937,13 @@ const PLANS = {
     {t: 'Primer día en la central', shift: 'tarde', wx: 'seco', pace: 1.22, goals: [['res', 3], ['noperdidas']], mods: {},
      brief: 'Bienvenido a la central 123 de Soacha. Hoy arrancamos suave: contesta rápido, pide siempre la dirección y manda lo que se necesita. Aquí todos empezamos de patrulleros.'},
     {t: 'Tarde de colegios', shift: 'tarde', wx: 'random', pace: 1.2, goals: [['res', 4], ['auxilios', 1]], mods: {medico: 1.5},
-     brief: 'Salida de colegios y mucha gente en la calle. Van a entrar emergencias médicas: guía bien los primeros auxilios, eso salva vidas mientras llega la ambulancia.'},
+     script: ['rosa1'], brief: 'Salida de colegios y mucha gente en la calle. Van a entrar emergencias médicas: guía bien los primeros auxilios, eso salva vidas mientras llega la ambulancia.'},
     {t: 'Partido de la Selección', shift: 'noche', wx: 'seco', pace: 1.05, goals: [['res', 5], ['nobroma']], mods: {orden: 2, rina: 2, ruido: 2, partido: 2},
      brief: 'Hoy juega Colombia. Si gana, celebración; si pierde, peor. Espera riñas, rumbas y bromas de los que están tomados. No te dejes meter goles.'},
     {t: 'Aguacero sobre Soacha', shift: 'tarde', wx: 'lluvia', pace: 1.05, goals: [['res', 5], ['eventos', 1]], mods: {transito: 1.8, rescate: 2},
      brief: 'El IDEAM anuncia aguacero fuerte toda la tarde. Las vías van a estar lentas, los canales se pueden desbordar y caen árboles. Ojo con los eventos del mapa.'},
     {t: 'Viernes de quincena', shift: 'noche', wx: 'random', pace: 1.0, goals: [['captura', 1], ['res', 5]], mods: {crimen: 1.8},
-     brief: 'Es quincena y la gente anda con plata: los ladrones también lo saben. Pregunta hacia dónde huyen y manda motos: hoy quiero capturas.'},
+     script: ['rosa2'], brief: 'Es quincena y la gente anda con plata: los ladrones también lo saben. Pregunta hacia dónde huyen y manda motos: hoy quiero capturas.'},
     {t: 'Feria en el barrio', shift: 'tarde', wx: 'seco', pace: 0.95, goals: [['calidad', 70], ['res', 6]], mods: {orden: 1.4, broma1: 2, broma2: 2},
      brief: 'Hay feria en el parque de León XIII. Mucha gente, niños perdidos, bromistas. Hoy te voy a calificar la calidad: pregunta lo que importa, no hagas preguntas de más.'},
     {t: 'Novenas de diciembre', shift: 'noche', wx: 'random', pace: 0.95, goals: [['vidas', 2], ['res', 6]], mods: {polvora: 3, quemadura: 2, fuego: 1.4},
@@ -898,7 +963,7 @@ const PLANS = {
     {t: 'Fin de semana pesado', shift: 'noche', wx: 'random', pace: 0.82, goals: [['res', 8], ['vidas', 2], ['nobroma']], mods: {orden: 1.3, crimen: 1.3, medico: 1.2},
      brief: 'Sábado en la noche: de todo un poco. Mantén la cabeza fría.'},
     {t: 'Gran final: Noche de velitas', shift: 'noche', wx: 'seco', pace: 0.75, goals: [['res', 9], ['vidas', 3], ['sinfallas', 2]], mods: {polvora: 4, fuego: 2, incendioCasa: 2}, finale: true,
-     brief: 'Noche de velitas en Soacha. Faroles, velas y pólvora por todas partes. Va a ser la noche más pesada del año. Confío en ti.'}
+     script: ['rosa3', 'mayorL'], brief: 'Noche de velitas en Soacha. Faroles, velas y pólvora por todas partes. Va a ser la noche más pesada del año. Confío en ti.'}
   ],
   surrey: [
     {t: 'Llegada a Surrey', shift: 'tarde', wx: 'random', pace: 1.22, goals: [['res', 3], ['noperdidas']], mods: {},
@@ -906,13 +971,13 @@ const PLANS = {
     {t: 'Lluvia de la costa oeste', shift: 'tarde', wx: 'lluvia', pace: 1.15, goals: [['res', 4], ['eventos', 1]], mods: {transito: 1.6, rescate: 1.5},
      brief: 'Llueve como siempre en esta época. Las vías están resbalosas y oscurece a las cuatro y media. Pilas con los choques.'},
     {t: 'Hora pico en King George', shift: 'tarde', wx: 'random', pace: 1.05, goals: [['res', 5], ['rapido', 2]], mods: {transito: 2, choqueKG: 2},
-     brief: 'La King George Blvd está llena. Choques, atropellos y conductores apurados. Llega rápido a lo urgente.'},
+     script: ['gill1'], brief: 'La King George Blvd está llena. Choques, atropellos y conductores apurados. Llega rápido a lo urgente.'},
     {t: 'Noche en Whalley', shift: 'noche', wx: 'random', pace: 1.0, goals: [['res', 5], ['auxilios', 1]], mods: {crimen: 1.4, sobredosis: 2},
      brief: 'Whalley de noche: robos, peleas y sobredosis. Guía bien los primeros auxilios; la naloxona salva vidas.'},
     {t: 'Black Friday en Central City', shift: 'tarde', wx: 'random', pace: 0.95, goals: [['res', 6], ['calidad', 70]], mods: {shoplift: 3, ninoPerdido: 3, robSky: 1.5},
      brief: 'Black Friday: el centro comercial está lleno. Ladrones, niños perdidos y estaciones repletas. Pregunta bien.'},
     {t: 'Partido de los Canucks', shift: 'noche', wx: 'random', pace: 0.95, goals: [['res', 6], ['nobroma']], mods: {bar: 3, peleaSky: 2, ebrioS: 2},
-     brief: 'Juegan los Canucks. Bares llenos, gente tomada manejando. No caigas en bromas.'},
+     script: ['gill2'], brief: 'Juegan los Canucks. Bares llenos, gente tomada manejando. No caigas en bromas.'},
     {t: 'Tormenta de viento', shift: 'tarde', wx: 'lluvia', pace: 0.95, goals: [['eventos', 2], ['res', 5]], mods: {arbolS: 3, cableS: 3, creek: 1.5},
      brief: 'Alerta de viento fuerte: árboles caídos y cables en la vía. BC Hydro está ocupada; los bomberos tienen que asegurar todo.'},
     {t: 'Ola de sobredosis', shift: 'noche', wx: 'random', pace: 0.9, goals: [['vidas', 2], ['auxilios', 2]], mods: {sobredosis: 3, medico: 1.4},
@@ -930,7 +995,7 @@ const PLANS = {
     {t: 'Río atmosférico', shift: 'noche', wx: 'lluvia', pace: 0.85, goals: [['res', 7], ['vidas', 2]], mods: {creek: 4, rescate: 2, transito: 1.5},
      brief: 'Llega un río atmosférico: días de lluvia sin parar. Quebradas desbordadas y carros atrapados.'},
     {t: 'Gran final: la gran nevada', shift: 'noche', wx: 'nieve', pace: 0.75, goals: [['res', 9], ['vidas', 3], ['sinfallas', 2]], mods: {hielo: 3, co: 2, caidaAbuelo: 2, transito: 1.6}, slow: 0.88, finale: true,
-     brief: 'La tormenta de nieve más fuerte en años. Todo Surrey está paralizado y el 911 no para de sonar. Esta es tu noche.'}
+     script: ['gill3', 'mayorS'], brief: 'La tormenta de nieve más fuerte en años. Todo Surrey está paralizado y el 911 no para de sonar. Esta es tu noche.'}
   ]
 };
 // Historia: días 1-7 en León XIII, días 8-15 en Surrey
@@ -950,7 +1015,10 @@ const UPG_BASE = {leon: {west: 'cai', east: 'bomb2', heli: 'heli'}, surrey: {wes
 const STORY = {
   intro: ['Soacha, Cundinamarca.', 'Santiago acaba de entrar a la central de emergencias 123. Su barrio, León XIII, es ahora su responsabilidad.', 'Si lo hace bien, puede llegar a comisario.'],
   move: ['Llegó una oferta que nadie esperaba: el centro 911 de Surrey, en Canadá, busca operadores que hablen español.', 'Santiago empaca la manilla de la familia, se despide de León XIII y se monta al avión.', 'Nueva ciudad, nuevo número, mismo corazón: ayudar.'],
-  end: ['Quince días después, Santiago ya no es el nuevo.', 'En Soacha y en Surrey saben su nombre.', 'Fin de la historia... por ahora.']
+  end: ['Quince días después, Santiago ya no es el nuevo.', 'En Soacha y en Surrey saben su nombre.', 'Fin de la historia... por ahora.'],
+  endGold: ['Quince días después, a Santiago lo llaman a la oficina principal del 911 de Surrey.', 'La sargento Kaur le entrega una placa de reconocimiento al mejor operador del año.', 'En León XIII, Doña Rosa pega la foto de la noticia en la vitrina de la tienda.', 'Final de oro: el muchacho de León XIII que salvó dos ciudades.'],
+  endGood: ['Quince días después, Santiago ya no es el nuevo.', 'El señor Gill le manda chai a la central y Doña Rosa lo llama solo para saludar.', 'Todavía hay cosas por mejorar, pero en Soacha y en Surrey saben su nombre.', 'Buen final. ¿Te animas a buscar el final de oro?'],
+  endOk: ['Quince días después, Santiago terminó su prueba en Surrey.', 'Fueron días duros: hubo llamadas que se le escaparon.', 'La sargento Kaur le dice que tiene madera, pero que le falta práctica.', 'Final normal. Juega otra vez para llegar al final de oro.']
 };
 
 // ================= Utilidades =================
@@ -1089,8 +1157,8 @@ function landmarkNear(x, y) {
 const UT = {
   moto: {k: 'p', name: 'Moto', sp: 35, price: 500, len: 2.2, wid: 0.9, min: 16, d: 'Rápida y ágil. Ideal para atracos y persecuciones.'},
   patrulla: {k: 'p', name: 'Patrulla', sp: 30, price: 800, len: 4.7, wid: 1.9, min: 21, d: 'Carro de Policía para riñas, robos y tránsito.'},
-  maquina: {k: 'f', name: 'Bomberos', sp: 24, price: 1400, len: 9, wid: 2.5, min: 27, d: 'Para incendios, gas, rescates y árboles caídos.'},
-  ambulancia: {k: 'a', name: 'Ambulancia', sp: 29, price: 1100, len: 6, wid: 2.2, min: 23, d: 'Para heridos, partos, infartos y emergencias médicas.'},
+  maquina: {k: 'f', name: 'Bomberos', sp: 26, price: 1400, len: 9, wid: 2.5, min: 27, d: 'Para incendios, gas, rescates y árboles caídos.'},
+  ambulancia: {k: 'a', name: 'Ambulancia', sp: 31, price: 1100, len: 6, wid: 2.2, min: 23, d: 'Para heridos, partos, infartos y emergencias médicas.'},
   heli: {k: 'p', name: 'Helicóptero', sp: 50, price: 3200, len: 12, wid: 3, min: 30, d: 'Vuela en línea recta. Imbatible en persecuciones.', fly: true, shop: false}
 };
 const KMAX = {p: 9, f: 5, a: 6};
@@ -1202,7 +1270,7 @@ function newState(fleet, diff, shift, wx, plan) {
   return {t: 0, speed: 1, paused: false, running: false, score: 0, saved: 0, lost: 0, nextSpawn: 4, ids: 1, diff, shift, wx: w, city: CID,
     dark: !!(plan && plan.dark), slow: (plan && plan.slow) || 1, mods: (plan && plan.mods) || {}, trust0: CAR ? CAR.trust[CID] : 70,
     calls: [], active: null, incs: [], sel: null, events: [], log: [], units: makeUnits(fleet),
-    st: {calls: 0, missed: 0, done: 0, partial: 0, fail: 0, pranks: 0, prankFail: 0, aidOk: 0, aidPerfect: 0, dups: 0, evOk: 0, caught: 0, p1ontime: 0, ontime: 0, resp: [], qual: [], saved: 0}};
+    st: {calls: 0, missed: 0, done: 0, partial: 0, fail: 0, pranks: 0, prankFail: 0, aidOk: 0, aidPerfect: 0, dups: 0, evOk: 0, caught: 0, p1ontime: 0, ontime: 0, resp: [], qual: [], saved: 0, short: {p: 0, f: 0, a: 0}, partialMiss: {p: 0, f: 0, a: 0}, lateP1: 0, extraQ: 0, aidErr: 0, evIgnoredReal: 0, noDir: 0, hung: 0, hungReal: 0, story: []}, script: []};
 }
 const at = (dt, fn) => S.events.push({t: S.t + dt, fn});
 function clockMin(simT) { const start = S.shift === 'tarde' ? 14 * 60 : 20 * 60; return Math.floor(start + simT * 360 / SHIFT_LEN) % 1440; }
@@ -1214,10 +1282,10 @@ const speedOf = u => (CITY.spK || 1) * (u.type === 'heli' ? u.sp * (hasU('sirena
 
 // ================= Mensajes =================
 function toast(msg, cls) { const d = document.createElement('div'); d.className = 'toast ' + (cls || ''); d.textContent = msg; const box = $('#toasts'); box.appendChild(d); while (box.children.length > 3) box.firstChild.remove(); setTimeout(() => d.remove(), 2800); }
-function radio(who, msg, cls, snd) { const box = $('#radio'); const d = document.createElement('div'); d.className = cls || ''; d.innerHTML = (who ? `<b>${esc(who)}:</b> ` : '') + esc(msg); box.appendChild(d); while (box.children.length > 3) box.firstChild.remove(); setTimeout(() => d.remove(), 13000); if (snd !== false) SFX.squelch(); }
+function radio(who, msg, cls, snd) { const box = $('#radio'); const d = document.createElement('div'); d.className = cls || ''; d.innerHTML = (who ? `<b>${esc(who)}:</b> ` : '') + esc(msg); box.appendChild(d); while (box.children.length > (isMobile() ? 2 : 3)) box.firstChild.remove(); setTimeout(() => d.remove(), 10000); if (snd !== false) SFX.squelch(); }
 function logE(msg) { S.log.push(clockStr(S.t) + ' · ' + msg); }
 function addScore(n, msg) { S.score = Math.max(0, S.score + n); $('#score').textContent = S.score.toLocaleString('es-CO'); if (msg) toast((n >= 0 ? '+' : '') + n + ' · ' + msg, n >= 0 ? 'ok' : 'bad'); }
-function addTrust(n) { if (MODE !== 'career' || !CAR) return; CAR.trust[CID] = clamp(CAR.trust[CID] + n, 0, 100); renderTrust(); if (CAR.trust[CID] <= 0 && S.running) { toast('La gente perdió la confianza en la línea', 'bad'); endShift(); } }
+function addTrust(n) { if (MODE !== 'career' || !CAR) return; CAR.trust[CID] = clamp(CAR.trust[CID] + n, PLAN && PLAN.assist >= 3 ? 10 : 0, 100); renderTrust(); if (CAR.trust[CID] <= 0 && S.running) { toast('La gente perdió la confianza en la línea', 'bad'); S.trustOut = true; endShift(); } }
 function renderTrust() { if (MODE !== 'career' || !CAR) return; const v = CAR.trust[CID]; const b = $('#repBar'); b.style.width = v + '%'; b.style.background = v < 30 ? 'var(--bad)' : v < 55 ? 'var(--y)' : 'var(--ok)'; }
 
 // ================= Incidentes =================
@@ -1234,6 +1302,8 @@ function makeIncident(sc, opts = {}) {
   const pl = opts.place || pickPlace(sc.place);
   const inc = {id: S.ids++, kind: 'inc', sc, ...pl, needs: opts.needs || needsOf(sc), known: opts.known || {p: sc.need.p || 0, f: sc.need.f || 0, a: sc.need.a || 0}, assigned: new Set(), arrived: {p: 0, f: 0, a: 0},
     tMax: (opts.time || sc.time) * D().time, state: 'wait', located: !!opts.located, radio: !!opts.radio, asked: new Set(opts.asked || []), aidScore: 0, desc: false, huida: false, partial: false, born: S.t, locT: opts.located ? S.t : null, fireEsc: false, work: sc.work, pr: sc.pr || 2, approx: false};
+  if (sc.cat === 'fuego' || sc.cat === 'rescate') inc.tMax *= CID === 'surrey' ? 1.3 : 1.18;
+  else if (sc.cat === 'medico' && !sc.prank) inc.tMax *= CID === 'surrey' ? 1.2 : 1.1;
   inc.tLeft = inc.tMax;
   const approxP = hasU('camaras') ? 0.14 : 0.3;
   if (!opts.located && !sc.prank && (sc.silent || (['addr', 'park'].includes(sc.place) && Math.random() < approxP))) approxAround(inc, 50, 120, 150);
@@ -1304,8 +1374,8 @@ function finishInc(inc) {
   let pts = 100 + Math.round(60 * Math.max(0, inc.tLeft) / inc.tMax); if (inc.desc) pts += 25; pts += inc.aidScore; if (inc.caught) pts += 40; if (inc.onTime) pts += 30;
   pts = Math.round(pts * (inc.pr === 1 ? 1.3 : inc.pr === 3 ? 0.8 : 1));
   let msg = sc.ok;
-  if (inc.partial) { pts = Math.round(pts * 0.45); const miss = ['p', 'f', 'a'].filter(k => inc.arrived[k] < inc.needs[k]).map(k => KN[k].toLowerCase()); msg = `Se atendió a medias: faltó ${miss.length ? miss.join(' y ') : 'llegar a tiempo'}. Pregunta más para saber qué mandar.`; S.st.partial++; }
-  else { S.st.done++; addTrust(inc.pr === 1 ? 3 : 2); }
+  if (inc.partial) { pts = Math.round(pts * 0.45); for (const k of ['p', 'f', 'a']) if (inc.arrived[k] < inc.needs[k]) S.st.partialMiss[k]++; const miss = ['p', 'f', 'a'].filter(k => inc.arrived[k] < inc.needs[k]).map(k => KN[k].toLowerCase()); msg = `Se atendió a medias: faltó ${miss.length ? miss.join(' y ') : 'llegar a tiempo'}. Pregunta más para saber qué mandar.`; S.st.partial++; }
+  else { S.st.done++; addTrust(inc.pr === 1 ? 2 : 1); if (sc.story) S.st.story.push(sc.k); }
   if (sc.life && (!inc.partial || inc.arrived.a > 0)) { S.saved++; S.st.saved++; $('#saved').textContent = S.saved; } else if (sc.life) S.lost++;
   S.st.resp.push(S.t - inc.born);
   addScore(pts, sc.t + (inc.partial ? ' (a medias)' : ' resuelto'));
@@ -1329,7 +1399,7 @@ function startFlee(inc) {
     for (const id of [...inc.assigned]) { const u = S.units[id]; if (u.k === 'a') { inc.assigned.delete(id); v.assigned.add(id); u.inc = v.id; } }
     inc.needs.a = 0; inc.known.a = 0; inc.needs.f = 0; inc.known.f = 0;
   }
-  inc.approx = false; inc.tMax = 75; inc.tLeft = 75;
+  inc.approx = false; inc.tMax = CID === 'surrey' ? 105 : 90; inc.tLeft = inc.tMax;
   fleeNext(inc);
   radio('Central', `¡Los sospechosos huyen ${inc.phrase}!${inc.huida ? ' Sabemos hacia dónde van: ciérrenles el paso.' : ''} Manden unidades a perseguirlos.`, 'bad'); toast('¡Fuga! Persigue a los sospechosos', 'bad'); SFX.siren('p', 0);
   logE('Fuga de sospechosos: ' + inc.sc.t);
@@ -1390,7 +1460,7 @@ function moveUnit(u, dt) {
 function arrive(u) {
   u.pts = null;
   if (u.state === 'back') { u.state = 'base'; renderUnits(); return; }
-  if (u.state === 'hosp') { u.state = 'hospwait'; at(5, () => { if (u.state === 'hospwait') { sendHome(u); renderUnits(); } }); renderUnits(); return; }
+  if (u.state === 'hosp') { u.state = 'hospwait'; at(2, () => { if (u.state === 'hospwait') { sendHome(u); renderUnits(); } }); renderUnits(); return; }
   if (u.state !== 'go') return;
   const inc = S.incs.find(i => i.id === u.inc);
   if (!inc || inc.state === 'done' || inc.state === 'fail') { sendHome(u); renderUnits(); return; }
@@ -1416,7 +1486,7 @@ function arrive(u) {
   }
   if (inc.needs[u.k] === 0) { addScore(-10, KN[u.k] + ' no era necesaria'); radio(u.name, 'Aquí no nos necesitan, regresamos.', u.k); inc.assigned.delete(u.id); sendHome(u); renderUnits(); renderIncs(); return; }
   if (!inc.firstArr && inc.locT !== null) {
-    inc.firstArr = S.t - inc.locT; const ok = inc.firstArr <= SLA[inc.pr];
+    inc.firstArr = S.t - inc.locT; const ok = inc.firstArr <= SLA[inc.pr]; if (!ok && inc.pr === 1) S.st.lateP1++;
     if (ok) { inc.onTime = true; S.st.ontime++; if (inc.pr === 1) S.st.p1ontime++; toast(`A tiempo: ${fmt(inc.firstArr)}`, 'ok'); }
   }
   inc.arrived[u.k]++;
@@ -1435,7 +1505,7 @@ function ignoreEvent(e) {
   if (e.state !== 'wait') return;
   e.state = 'done';
   if (e.real) {
-    addScore(-30, 'Se ignoró y empeoró'); addTrust(-3); logE('Evento ignorado que sí era real: ' + e.ev.t);
+    addScore(-30, 'Se ignoró y empeoró'); addTrust(-3); S.st.evIgnoredReal++; logE('Evento ignorado que sí era real: ' + e.ev.t);
     const sc = SCEN.find(s => s.k === e.ev.esc[CID]) || SCEN[0];
     const inc = makeIncident(sc, {place: {x: e.x, y: e.y, phrase: e.phrase, barrio: e.barrio, node: e.node}, located: true, time: sc.time * 0.7});
     inc.known = {...inc.needs}; inc.asked = new Set(['her', 'arm', 'que', 'dir', 'cuan', 'atrap']); inc.radio = true;
@@ -1476,7 +1546,15 @@ function ask(key) {
       if (sc.silent) txt = '(No puede hablar. El sistema ubica el celular de forma aproximada.)';
       else if (c.dup) txt = `Aquí ${inc.phrase}, ${barrioTxt(inc.barrio)}. ¡Está grave!`;
       else if (inc.approx) txt = `No sé la dirección exacta... estoy cerca ${cercaDe(landmarkNear(inc.x, inc.y))}, ${barrioTxt(inc.barrio)}.`;
-      else if (sc.prank) txt = `Eh... ${inc.phrase}... creo, jaja.`;
+      else if (sc.prank) {
+        const fake = Math.random() < 0.55;
+        txt = fake ? (CID === 'surrey' ? `Estoy en la ${300 + Math.floor(Math.random() * 600)} Ave con ${700 + Math.floor(Math.random() * 300)} St.` : `Estoy en la Calle ${200 + Math.floor(Math.random() * 700)} con Carrera ${150 + Math.floor(Math.random() * 300)}.`) : `Eh... estoy ${inc.phrase}... creo.`;
+        c.lines.push({w: 'cl', t: txt}); say(txt, c.who);
+        if (Math.random() < 0.45) c.lines.push({w: 'sys', t: '(Se escuchan risas de fondo.)'});
+        if (fake) { c.lines.push({w: 'sys', t: 'El sistema no encuentra esa dirección en el mapa.'}); toast('Esa dirección no aparece en el mapa', 'bad'); }
+        else if (!inc.located) { locate(inc); flyTo(inc.x, inc.y); S.sel = inc.id; renderIncs(); renderUnits(); renderSel(); renderBadges(); }
+        renderCall(); return;
+      }
       else txt = Math.random() < 0.5 ? `Estoy ${inc.phrase}, ${barrioTxt(inc.barrio)}.` : `Aquí ${inc.phrase}. ¡Rápido, por favor!`;
       if (!inc.located) { locate(inc); const [x, y] = incPos(inc); flyTo(x, y); toast(inc.approx ? 'Ubicación aproximada: pide un punto de referencia' : 'Emergencia ubicada en el mapa'); S.sel = inc.id; renderIncs(); renderUnits(); renderSel(); renderBadges(); }
     } else if (key === 'ref') {
@@ -1503,11 +1581,12 @@ function endCall(mode) {
   const c = S.active; if (!c) return;
   c.state = 'done'; S.active = null; hush(); SFX.line(false);
   const inc = c.inc;
-  if (!c.sc.prank && !c.dup && mode === 'end') { const q = callQuality(c); S.st.qual.push(q); if (q >= 85) toast(`Llamada impecable: ${q} %`, 'ok'); }
+  if (!c.sc.prank && !c.dup && mode === 'end') { const q = callQuality(c); S.st.qual.push(q); S.st.extraQ += c.extra; if (q >= 85) toast(`Llamada impecable: ${q} %`, 'ok'); }
+  if (c.patience <= 0.001) S.st.hung++;
   if (mode === 'prank') {
     if (c.sc.prank) { S.st.pranks++; addScore(60, 'Bien detectada la broma'); logE('Broma detectada y colgada'); inc.state = 'fail'; S.incs = S.incs.filter(i => i !== inc); SFX.ok(); }
     else if (c.dup) { addScore(-50, 'Le colgaste a alguien que llamaba en serio'); addTrust(-3); }
-    else { failInc(inc, '¡Era una emergencia real y le colgaron!', -150); addTrust(-3); }
+    else { S.st.hungReal++; failInc(inc, '¡Era una emergencia real y le colgaron!', -150); addTrust(-3); }
   } else if (mode === 'dup') {
     if (c.dup) { S.st.dups++; addScore(40, 'Bien: era la misma emergencia'); logE('Llamada repetida identificada'); SFX.ok(); }
     else if (c.sc.prank) { inc.state = 'fail'; S.incs = S.incs.filter(i => i !== inc); toast('Llamada cerrada'); }
@@ -1518,7 +1597,7 @@ function endCall(mode) {
       if (c.sc.prank) { inc.state = 'fail'; S.incs = S.incs.filter(i => i !== inc); toast('Llamada cerrada'); }
       else {
         if (!inc.approx || inc.radius < 200) approxAround(inc, 110, 220, 240);
-        locate(inc); inc.tLeft = Math.max(20, inc.tLeft - 10); addScore(-30, 'Sin dirección: solo hay ubicación aproximada por la antena del celular');
+        locate(inc); S.st.noDir++; inc.tLeft = Math.max(20, inc.tLeft - 10); addScore(-30, 'Sin dirección: solo hay ubicación aproximada por la antena del celular');
         logE('Llamada sin dirección: ' + c.sc.t); S.sel = inc.id; const [x, y] = incPos(inc); flyTo(x, y);
       }
     }
@@ -1535,10 +1614,15 @@ function aidPick(i) {
       c.aidStep++; c.inc.aidScore += (c.aidWrong ? 10 : 20) + (hasU('paramedicos') ? 5 : 0); c.aidWrong = 0;
       const t = c.aidStep >= A.ok.length ? 'Listo, listo, ya lo estoy haciendo... ¡que llegue la ayuda!' : 'Ya, listo. ¿Y ahora qué hago?';
       c.lines.push({w: 'cl', t}); say(t, c.who);
-      if (c.aidStep >= A.ok.length) { S.st.aidOk++; if (!c.aidErr) S.st.aidPerfect++; c.aidOpen = false; c.inc.aidDone = true; toast(c.aidErr ? 'Primeros auxilios dados' : 'Primeros auxilios perfectos', 'ok'); SFX.ok(); }
+      if (c.aidStep >= A.ok.length) {
+        S.st.aidOk++; if (!c.aidErr) S.st.aidPerfect++; c.aidOpen = false; c.inc.aidDone = true;
+        const bonus = c.aidErr ? 20 : c.sc.aid === 'heimlich' || c.sc.aid === 'rcp' ? 75 : 45; c.inc.tLeft += bonus; c.inc.tMax = Math.max(c.inc.tMax, c.inc.tLeft);
+        c.lines.push({w: 'sys', t: `Con tus instrucciones el paciente se estabilizó: la ambulancia tiene ${bonus} segundos más.`});
+        toast((c.aidErr ? 'Primeros auxilios dados' : 'Primeros auxilios perfectos') + ` · +${bonus} s`, 'ok'); SFX.ok();
+      }
       else c.aidOpts = aidOptions(A, c.aidStep);
     } else {
-      c.aidWrong++; c.aidErr++; c.inc.aidScore -= 15; c.inc.tLeft -= 6;
+      c.aidWrong++; c.aidErr++; S.st.aidErr++; c.inc.aidScore -= 15; c.inc.tLeft -= 6;
       const t = '¿Seguro? Eso no me suena... no está funcionando.'; c.lines.push({w: 'cl', t}); say(t, c.who); SFX.bad();
       c.aidOpts = aidOptions(A, c.aidStep);
     }
@@ -1567,7 +1651,7 @@ function fichaHTML(c) {
 function renderCall() {
   const ringing = S.calls.filter(c => c.state === 'ring');
   $('#queueN').textContent = ringing.length ? ringing.length + ' en espera' : '';
-  $('#ringing').innerHTML = ringing.map((c, i) => ringHTML(c, i, false)).join('');
+  $('#ringing').innerHTML = S.active ? (ringing.length ? `<div class="ringMini">${PHONE}<b>${ringing.length} llamada${ringing.length > 1 ? 's' : ''} en espera</b><small>Termina esta para contestar</small></div>` : '') : ringing.map((c, i) => ringHTML(c, i, false)).join('');
   $('#ringBanner').innerHTML = ringing.length && !S.active ? ringHTML(ringing[0], 0, true) : '';
   const c = S.active;
   $('#idle').classList.toggle('hidden', !!c || ringing.length > 0);
@@ -1699,7 +1783,7 @@ function autoSend(inc) {
     if (inc.flee && k === 'p' && need <= 0 && !hasKind(inc, 'p')) need = 1;
     while (need > 0) {
       const av = S.units.filter(u => u.k === k && avail(u) && (u.type !== 'heli' || inc.flee || inc.approx));
-      if (!av.length) { toast('No hay ' + KN[k].toLowerCase() + ' disponible', 'bad'); break; }
+      if (!av.length) { inc.shortK = inc.shortK || {}; if (!inc.shortK[k]) { inc.shortK[k] = 1; S.st.short[k]++; } toast('No hay ' + KN[k].toLowerCase() + ' disponible', 'bad'); break; }
       let best = null, bc = Infinity; for (const u of av) { let t = unitTime(u, inc); if (u.type === 'heli' && !inc.flee) t *= 1.6; if (t < bc) { bc = t; best = u; } }
       if (!best || bc === Infinity) break; dispatch(best, inc, sent > 0); need--; sent++;
     }
@@ -1713,6 +1797,7 @@ function autoSend(inc) {
 function step(dt) {
   S.t += dt;
   for (let i = S.events.length - 1; i >= 0; i--) if (S.events[i].t <= S.t) { const e = S.events.splice(i, 1)[0]; e.fn(); }
+  if (S.script && S.script.length && S.t >= S.script[0].t && S.t < SHIFT_LEN - 20) { if (S.calls.filter(c => c.state === 'ring').length >= 3) S.script[0].t = S.t + 6; else runScript(S.script.shift()); }
   if (S.t < SHIFT_LEN) { S.nextSpawn -= dt; if (S.nextSpawn <= 0) { const g = D().gap; S.nextSpawn = rnd(g[0], g[1]); if (S.calls.filter(c => c.state === 'ring').length < 3) spawn(); } }
   for (const c of S.calls) {
     if (c.state === 'ring') { c.ring += dt; if (c.ring > D().ring) { c.state = 'done'; S.st.missed++; if (c.dup) {} else if (!c.sc.prank) failInc(c.inc, 'Llamada perdida: nadie contestó a tiempo.', -80); else S.incs = S.incs.filter(i => i !== c.inc); renderCall(); renderBadges(); } }
@@ -1737,6 +1822,8 @@ function step(dt) {
         if (inc.flee && inc.tLeft <= 0) failInc(inc, 'Los sospechosos se volaron.', -60);
         continue;
       }
+      if (inc.sc.fleeNow && !inc.fled && inc.located && (!inc.call || inc.call.state === 'done')) { inc.fled = true; startFlee(inc); continue; }
+      if (inc.wantDup && inc.located && !inc.flee && S.t - inc.locT > 10 && !S.calls.some(c => c.dup && c.inc === inc && c.state !== 'done')) { inc.wantDup--; spawnCall(inc.sc, inc); }
       if (inc.sc.flee && !inc.fled && inc.located && !inc.sc.prank && inc.arrived.p === 0 && inc.tLeft < inc.tMax * 0.55) { inc.fled = true; if (Math.random() < (inc.huida ? 0.45 : 0.55)) { startFlee(inc); continue; } }
       if (inc.sc.fire && !inc.fireEsc && inc.tLeft < inc.tMax * 0.45 && inc.arrived.f === 0) { inc.fireEsc = true; inc.needs.f++; inc.known.f++; if (inc.located) { radio('Central', `El fuego ${inc.phrase} se está extendiendo, se necesita otra unidad de bomberos.`, 'f'); toast('El incendio creció: manda más bomberos', 'bad'); } renderIncs(); renderUnits(); renderSel(); }
       if (inc.tLeft <= 0) {
@@ -1751,7 +1838,7 @@ function step(dt) {
   for (const u of S.units) moveUnit(u, dt);
   for (const v of CIV) moveCiv(v, dt);
   for (const b of BUSES) moveBus(b, dt);
-  if (S.t >= SHIFT_LEN) endShift();
+  if (S.t >= SHIFT_LEN) { for (const inc of S.incs.filter(i => i.state === 'work')) finishInc(inc); endShift(); }
 }
 function capture(inc, u) {
   inc.caught = true; S.st.caught++; u.state = 'scene'; u.pts = null;
@@ -1817,6 +1904,37 @@ function moveTrain(t, dt) {
   const [x, y, ang] = alongLine(t); t.x = x; t.y = y; t.ang = ang;
 }
 function nearestOnLine(t, s) { if (!t.st) t.st = {}; if (t.st[s.name] !== undefined) return t.st[s.name]; let bd = 70, best = null; for (let i = 0; i < t.p.length; i++) { const d = Math.hypot(t.p[i][0] - s.x, t.p[i][1] - s.y); if (d < bd) { bd = d; best = t.acc[i]; } } t.st[s.name] = best; return best; }
+
+// ================= Llamadas programadas del día (carrera) =================
+const scPool = f => SCEN.filter(s => !s.story && !s.major && (s.w[0] + s.w[1]) > 0 && f(s));
+function runScript(it) {
+  let sc = null;
+  if (it.type === 'event') { spawnEvent(); return; }
+  if (it.type === 'k') sc = SCEN.find(s => s.k === it.k);
+  else if (it.type === 'flee') sc = pick(scPool(s => s.fleeNow));
+  else if (it.type === 'aid') sc = pick(scPool(s => s.aid && !s.prank));
+  else if (it.type === 'life') sc = pick(scPool(s => s.life && !s.prank));
+  else if (it.type === 'p1') sc = pick(scPool(s => s.pr === 1 && !s.prank && !s.fleeNow));
+  else if (it.type === 'prank') sc = pick(scPool(s => s.prank));
+  else if (it.type === 'dupset') sc = pick(scPool(s => !s.prank && !s.fleeNow && (s.fire || (s.pr === 1 && /transito|fuego|orden/.test(s.cat)))));
+  if (!sc) return;
+  spawn(sc);
+  if (it.type === 'dupset') { const inc = S.incs[S.incs.length - 1]; if (inc && inc.sc === sc) inc.wantDup = 1; }
+}
+function buildScript(plan) {
+  const items = [];
+  for (const [g, n] of plan.goals) {
+    const m = {captura: 'flee', repetidas: 'dupset', auxilios: 'aid', vidas: 'life', rapido: 'p1', eventos: 'event', bromas: 'prank'}[g];
+    if (m) for (let i = 0; i < (n || 1) + 1; i++) items.push({type: m});
+  }
+  for (const k of plan.script || []) items.push({type: 'k', k});
+  // repartidas a lo largo del turno, con algo de azar; las grandes van más tarde
+  for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; }
+  const n = items.length; const out = items.map((it, i) => ({...it, t: Math.round(SHIFT_LEN * (0.1 + 0.72 * (i + Math.random() * 0.8) / Math.max(1, n)))}));
+  for (const it of out) if (it.type === 'k') { const sc = SCEN.find(s => s.k === it.k); if (!sc) continue;
+    if (sc.major) it.t = Math.round(SHIFT_LEN * rnd(0.4, 0.5)); else if (sc.story) it.t = Math.round(SHIFT_LEN * rnd(plan.finale ? 0.12 : 0.18, plan.finale ? 0.28 : 0.42)); }
+  return out.sort((a, b) => a.t - b.t);
+}
 
 // ================= Mapa: colores =================
 const PAL_N = {ground: '#121e24', res: '#16232a', park: '#173727', pitch: '#1d4632', grass: '#16301f', wood: '#123020', ind: '#1c2433', com: '#262234', school: '#2a2a1b', parking: '#1a272d', cons: '#29251e', water: '#1a4558', canal: '#2a6f88', other: '#1d282e', bld: '#25404a', shadow: '#0a1317', casing: '#0c161a', r0: '#d4dde0', r2: '#a8b8bd', r3: '#8fa2a8', r4: '#748990', r6: '#4f646b', r8: '#41545b', r9: '#3b4d43', r14: '#2f7a55', lab: '#c9d6da', halo: '#0d171b', barr: '#d6e2e6', tree: '#1f4a32', treeD: '#143222', hi: '#ffd23f', bline: '#6f8790', mark: '#5f7279', rail: '#9fb0b8', railC: '#0c161a'};
@@ -2173,10 +2291,10 @@ function snapshot() {
     id: i.id, kind: i.kind, sk: i.kind === 'ev' ? EVENTS.indexOf(i.ev) : i.sc.k, real: i.real, clue: i.clue, x: i.x, y: i.y, phrase: i.phrase, barrio: i.barrio, node: i.node,
     needs: i.needs, known: i.known, assigned: [...i.assigned], arrived: i.arrived, tMax: i.tMax, tLeft: i.tLeft, state: i.state, radio: i.radio, asked: [...(i.asked || [])],
     aidScore: i.aidScore, aidDone: i.aidDone, desc: i.desc, huida: i.huida, partial: i.partial, born: i.born, locT: i.locT, fireEsc: i.fireEsc, work: i.work, workLeft: i.workLeft, pr: i.pr,
-    approx: i.approx, anode: i.anode, ax: i.ax, ay: i.ay, radius: i.radius, compDone: i.compDone, fled: i.fled, caught: i.caught, onTime: i.onTime, firstArr: i.firstArr, flee: !!i.flee}));
+    wantDup: i.wantDup, approx: i.approx, anode: i.anode, ax: i.ax, ay: i.ay, radius: i.radius, compDone: i.compDone, fled: i.fled, caught: i.caught, onTime: i.onTime, firstArr: i.firstArr, flee: !!i.flee}));
   const units = S.units.map(u => ({id: u.id, type: u.type, k: u.k, base: u.base, sp: u.sp, x: u.x, y: u.y, node: u.node, state: u.state, inc: u.inc, ang: u.ang, name: u.name}));
   store.set('tombos_shift', {v: 3, mode: MODE, kind: CAR ? CAR.kind : null, city: CID, opt, plan: MODE === 'career' ? planRef() : null, trust: CAR ? CAR.trust[CID] : null, at: Date.now(),
-    s: {t: S.t, score: S.score, saved: S.saved, lost: S.lost, nextSpawn: S.nextSpawn, ids: S.ids, diff: S.diff, shift: S.shift, wx: S.wx, dark: S.dark, slow: S.slow, mods: S.mods, trust0: S.trust0, st: S.st, log: S.log.slice(-60), sel: S.sel}, units, incs});
+    s: {script: S.script || [], t: S.t, score: S.score, saved: S.saved, lost: S.lost, nextSpawn: S.nextSpawn, ids: S.ids, diff: S.diff, shift: S.shift, wx: S.wx, dark: S.dark, slow: S.slow, mods: S.mods, trust0: S.trust0, st: S.st, log: S.log.slice(-60), sel: S.sel}, units, incs});
 }
 function restoreShift(snap) {
   ac(); try { if (AC && AC.state === 'suspended') AC.resume(); } catch (e) {}
@@ -2185,7 +2303,7 @@ function restoreShift(snap) {
   loadCity(snap.city); setHome();
   const s = snap.s;
   S = newState([], s.diff, s.shift, s.wx, {dark: s.dark, slow: s.slow, mods: s.mods});
-  Object.assign(S, {t: s.t, score: s.score, saved: s.saved, lost: s.lost, nextSpawn: Math.max(4, s.nextSpawn), ids: s.ids, trust0: s.trust0, st: s.st, log: s.log, sel: s.sel});
+  Object.assign(S, {script: s.script || [], t: s.t, score: s.score, saved: s.saved, lost: s.lost, nextSpawn: Math.max(4, s.nextSpawn), ids: s.ids, trust0: s.trust0, st: s.st, log: s.log, sel: s.sel});
   S.units = snap.units.map(u => ({...u, pts: null, seg: 0, off: 0}));
   for (const d of snap.incs) {
     let inc;
@@ -2208,6 +2326,7 @@ function startShift(fleet, diff, shift, wx, plan) {
   ac(); try { if (AC && AC.state === 'suspended') AC.resume(); } catch (e) {}
   setHome();
   S = newState(fleet, diff, shift, wx, plan);
+  if (MODE === 'career' && plan) S.script = buildScript(plan);
   beginShiftUI();
   const C = CITY;
   radio(C.chief.name, `Buen turno, operador.${S.wx === 'lluvia' ? ' Está lloviendo: las vías van más lentas.' : S.wx === 'nieve' ? ' Está nevando: las unidades van mucho más despacio.' : ''}${DEC && CID === 'leon' ? ' Es diciembre: pilas con la pólvora.' : ''}`, 'y');
@@ -2244,18 +2363,39 @@ const wxIcon = w => w === 'lluvia' ? '<svg class="wxi" viewBox="0 0 24 24"><path
 function shiftStats() {
   const st = S.st; const tot = st.done + st.partial + st.fail; const ratio = tot ? (st.done + st.partial * 0.5) / tot : 0;
   st.quality = st.qual.length ? st.qual.reduce((a, b) => a + b, 0) / st.qual.length : 0;
-  const stars = tot === 0 ? 1 : ratio > 0.9 ? 5 : ratio > 0.75 ? 4 : ratio > 0.6 ? 3 : ratio > 0.4 ? 2 : 1;
-  return {tot, ratio, stars};
+  // nota de 0 a 100: resolver bien pesa más, pero también llegar a tiempo, la calidad de las llamadas y no cometer errores graves
+  const ontimeR = st.ontime / Math.max(1, st.done + st.partial); const qual = st.qual.length ? st.quality / 100 : 0.75;
+  const pen = st.missed * 6 + st.prankFail * 5 + S.lost * 4 + st.noDir * 3;
+  const nota = tot === 0 ? 0 : clamp(Math.round(100 * (0.55 * ratio + 0.2 * ontimeR + 0.15 * qual + 0.1) - pen), 0, 100);
+  const stars = tot === 0 ? 1 : nota >= 88 ? 5 : nota >= 74 ? 4 : nota >= 58 ? 3 : nota >= 40 ? 2 : 1;
+  return {tot, ratio, stars, nota};
+}
+function supervisorTips() {
+  const st = S.st, tips = [];
+  const add = (w, t) => tips.push([w, t]);
+  if (st.missed) add(9 + st.missed, `Se perdieron ${st.missed} llamada${st.missed > 1 ? 's' : ''}. Contesta apenas suene y no te quedes en preguntas que no aportan.`);
+  if (st.noDir) add(9, `${st.noDir} vez${st.noDir > 1 ? 'es' : ''} despachaste sin pedir la dirección. Pídela siempre primero: sin dirección solo queda la antena del celular.`);
+  if (st.prankFail) add(8, `Mandaste unidades a ${st.prankFail} broma${st.prankFail > 1 ? 's' : ''}. Desconfía de direcciones que no existen, risas de fondo y respuestas absurdas.`);
+  for (const k of ['f', 'a', 'p']) if (st.partialMiss[k]) add(7 + st.partialMiss[k], `${st.partialMiss[k]} emergencia${st.partialMiss[k] > 1 ? 's quedaron' : ' quedó'} a medias por falta de ${KN[k].toLowerCase()}. ${k === 'f' ? 'Pregunta si hay atrapados y si el fuego crece.' : k === 'a' ? 'Pregunta siempre si hay heridos.' : 'Pregunta por armas y cuántas personas hay.'}`);
+  for (const k of ['f', 'a', 'p']) if (st.short[k] >= 2) add(6 + st.short[k], `${st.short[k]} veces no había ${KN[k].toLowerCase()} libre. ${MODE === 'career' ? 'Compra otra unidad en la tienda o ponla en una base que cubra mejor el mapa.' : 'Manda solo lo necesario y libera unidades rápido.'}`);
+  if (st.lateP1) add(6, `Llegaste tarde a ${st.lateP1} emergencia${st.lateP1 > 1 ? 's' : ''} de prioridad alta. Despacha primero las que tienen el punto rojo.`);
+  if (st.aidErr) add(5, `Hubo ${st.aidErr} error${st.aidErr > 1 ? 'es' : ''} en primeros auxilios. Un auxilio perfecto estabiliza al paciente y le da más tiempo a la ambulancia.`);
+  if (st.hung) add(5, `${st.hung} persona${st.hung > 1 ? 's' : ''} colgaron sin terminar. Si alguien está muy alterado, primero cálmalo.`);
+  if (st.hungReal) add(9, `Le colgaste a ${st.hungReal} persona${st.hungReal > 1 ? 's' : ''} que llamaba${st.hungReal > 1 ? 'n' : ''} en serio. No toda risa es broma: hay gente que se ríe de los nervios. Busca direcciones falsas y respuestas absurdas.`);
+  if (st.evIgnoredReal) add(4, `Ignoraste ${st.evIgnoredReal} evento${st.evIgnoredReal > 1 ? 's' : ''} que sí eran reales. Lee bien la pista antes de descartarlo.`);
+  if (st.extraQ >= 4) add(3, `Hiciste ${st.extraQ} preguntas que no servían. Con práctica sabrás cuáles importan en cada tipo de llamada.`);
+  if (!tips.length) add(1, 'Turno muy limpio. Así se trabaja en una central de emergencias.');
+  return tips.sort((a, b) => b[0] - a[0]).slice(0, 3).map(t => t[1]);
 }
 function endShift() {
   if (!S.running) return; S.running = false; audioOff(); document.body.classList.remove('playing');
   store.set('tombos_shift', null);
-  const st = S.st; const {stars} = shiftStats();
+  const st = S.st; const {stars, nota} = shiftStats(); const tips = supervisorTips();
   const titles = ['Turno pesado, toca practicar', 'Ahí vamos, se puede mejorar', 'Buen turno, operador', '¡Qué berraquera de turno!', '¡Turno impecable, nivel experto!'];
   const avg = st.resp.length ? fmt(st.resp.reduce((a, b) => a + b, 0) / st.resp.length) : '—';
   const answered = st.done + st.partial + st.fail;
   const kpis = [['Resueltas', st.done, 'ok'], ['A medias', st.partial, ''], ['Falladas', st.fail, st.fail ? 'bad' : ''], ['Vidas salvadas', S.saved, 'ok'], ['Calidad de llamadas', st.qual.length ? Math.round(st.quality) + ' %' : '—', ''], ['Respuesta promedio', avg, ''], ['A tiempo', answered ? Math.round(100 * st.ontime / Math.max(1, st.done + st.partial)) + ' %' : '—', ''], ['Llamadas', st.calls, ''], ['Perdidas', st.missed, st.missed ? 'bad' : ''], ['Bromas detectadas', st.pranks, ''], ['Capturas', st.caught, ''], ['Auxilios perfectos', st.aidPerfect, '']];
-  const R = {stars, title: titles[stars - 1], sub: `${S.score.toLocaleString('es-CO')} puntos · ${CITY.full} · turno de la ${S.shift}`, kpis, log: S.log.slice()};
+  const R = {stars, nota, tips, title: titles[stars - 1], sub: `${S.score.toLocaleString('es-CO')} puntos · ${CITY.full} · turno de la ${S.shift}`, kpis, log: S.log.slice()};
   if (MODE === 'career') careerEnd(R); else {
     const k = CID; if (S.score > (SAVE.best[k] || 0)) { SAVE.best[k] = S.score; saveAll(); R.sub += ' · ¡nuevo récord!'; }
     R.btns = '<button class="btn y go" data-act="again">Jugar otro turno</button><button class="btn" data-act="home">Menú principal</button>';
@@ -2266,6 +2406,7 @@ function showReport(R) {
   const sc = $('#screen'); sc.classList.remove('hidden'); sc.className = 'screen report';
   sc.innerHTML = `<div class="card wide"><div class="stripe"></div><div class="in">
     <div class="rephead"><div><div class="kick">Fin del turno</div><h1>${esc(R.title)}</h1><p class="sub">${esc(R.sub)}</p></div><div class="stars" aria-label="${R.stars} de 5 estrellas">${'<i class="on">★</i>'.repeat(R.stars)}${'<i>★</i>'.repeat(5 - R.stars)}</div></div>
+    <div class="notaRow"><div class="nota"><small>Nota del turno</small><b>${R.nota}</b><span>/100</span></div><div class="tips"><h3>Consejos del supervisor</h3>${(R.tips || []).map(t => `<p>${esc(t)}</p>`).join('')}</div></div>
     ${R.extra || ''}
     <div class="kpis">${R.kpis.map(k => `<div class="${k[2]}"><small>${esc(k[0])}</small><strong>${k[1]}</strong></div>`).join('')}</div>
     <details class="log"><summary>Bitácora del turno (${R.log.length})</summary>${R.log.length ? R.log.map(l => `<div>${esc(l)}</div>`).join('') : '<div>No pasó nada en este turno.</div>'}</details>
@@ -2338,7 +2479,8 @@ function showHome() {
       <button class="mbtn" data-h="free"><b>Turno libre</b><span>Un turno rápido con todas las unidades, a tu manera.</span></button>
       <div class="mrow"><button class="btn ghost" data-h="howto">Cómo se juega</button><button class="btn ghost" data-h="set">Ajustes</button></div>
     </div>
-    <div class="conts">${cards.join('') || '<div class="cont empty"><div><small>Tu progreso</small><b>Todavía no hay partidas</b><span>Todo se guarda solo, incluso si cierras el juego en medio de un turno.</span></div></div>'}</div>
+    <div class="conts">${cards.join('') || '<div class="cont empty"><div><small>Tu progreso</small><b>Todavía no hay partidas</b><span>Todo se guarda solo, incluso si cierras el juego en medio de un turno.</span></div></div>'}
+      <div class="cont news"><div><small>Novedades · versión 4</small><b>Probada por bots jugadores</b><ul><li>Doña Rosa y el señor Gill, personajes que vuelven a llamar</li><li>Persecuciones en vivo, emergencias mayores en las finales y tres finales distintos</li><li>Bromas más difíciles de pillar, auxilios que salvan tiempo y consejos del supervisor</li></ul></div></div></div>
     <p class="foot">Mapas reales de © colaboradores de OpenStreetMap. Juego hecho con cariño para practicar como operador de emergencias.</p></div>`;
   sc.onclick = e => { const b = e.target.closest('[data-h]'); if (!b) return; SFX.click(); ac(); const a = b.dataset.h;
     if (a === 'resume') restoreShift(snap);
@@ -2412,7 +2554,7 @@ function showHub(tab) {
   sc.innerHTML = `<div class="card wide hubc"><div class="stripe"></div><div class="in">
     <div class="hubtop"><div><div class="kick">${C.kind === 'story' ? 'Modo historia' : 'Carrera · ' + CITY.name} · ${CITY.full}</div><h1>${C.done ? 'Turnos extra' : 'Día ' + C.day + ' de 15'}</h1></div>
       <div class="rank"><div class="rb">${rankBadge(ri)}</div><div><small>Rango</small><b>${R.n}</b><div class="xp"><i style="width:${pct}%"></i></div><span>${N ? `${(N.xp - C.xp).toLocaleString('es-CO')} XP para ${N.n}` : 'Rango máximo'}</span></div></div></div>
-    <div class="money"><div><small>Presupuesto</small><b>${money(C.money)}</b></div><div><small>Confianza en ${CITY.name}</small><b>${C.trust[C.city]} %</b><div class="tbar"><i style="width:${C.trust[C.city]}%;background:${C.trust[C.city] < 30 ? 'var(--bad)' : C.trust[C.city] < 55 ? 'var(--y)' : 'var(--ok)'}"></i></div></div><div><small>Mantenimiento por turno</small><b>${money(fleetUpkeep(C, C.city))}</b></div><div><small>Unidades</small><b>${C.fleet[C.city].length}</b></div></div>
+    <div class="money"><div><small>Presupuesto</small><b>${money(C.money)}</b></div><div><small>Confianza en ${CITY.name}</small><b>${C.trust[C.city]} %</b><div class="tbar"><i style="width:${C.trust[C.city]}%;background:${C.trust[C.city] < 30 ? 'var(--bad)' : C.trust[C.city] < 55 ? 'var(--y)' : 'var(--ok)'}"></i></div></div><div><small>Mantenimiento por turno</small><b>${money(fleetUpkeep(C, C.city))}</b></div><div><small>Estrellas</small><b>${careerStars(C)} <span class="mute small">/ 75</span></b></div></div>
     <div class="cal">${cal}</div>
     <div class="tabs" role="tablist">${tabs.map(([k, n]) => `<button role="tab" data-tab2="${k}" aria-selected="${HUBTAB === k}">${n}</button>`).join('')}</div>
     <div class="tabbody">${hubBody(HUBTAB)}</div>
@@ -2424,12 +2566,13 @@ function hubBody(tab) {
   const C = CAR, P = PLAN;
   if (tab === 'hoy') {
     const gl = goalList(P); const wxName = {seco: 'Seco', lluvia: 'Lluvia', nieve: 'Nieve', random: 'Variable'}[P.wx];
-    const prev = C.lastFail ? `<div class="warnbox">Ayer la confianza quedó muy baja y ${CITY.chief.name.split(' ')[0] === 'Sargento' ? 'la sargento' : 'la mayor'} te pidió repetir el día. Hoy tienes otra oportunidad.</div>` : '';
-    return `${prev}<div class="dossier"><div class="dhead">${chiefSVG(C.city)}<div><small>${esc(CITY.chief.role)}</small><b>${esc(CITY.chief.name)}</b></div></div>
+    const nf = failsToday(C); const help = needsHelp(C) ? `<div class="helpbox"><b>Refuerzos para hoy.</b> Como este día se ha puesto difícil, ${CITY.chief.name} te presta ${nf >= 3 ? 'dos patrullas, dos ambulancias y dos camiones' : 'una patrulla, una ambulancia y un camión de bomberos'} extra, y entrarán menos llamadas.${nf >= 3 ? ' Además, la confianza no puede bajar de 10 % en este turno.' : ''}${nf >= 4 ? ' Si terminas el turno, el día cuenta aunque saques una sola estrella.' : ''}${C.money > 2000 ? ` Consejo: tienes ${money(C.money)}; en la Tienda puedes comprar unidades propias.` : ''}</div>` : '';
+    const prev = C.lastFail ? `<div class="warnbox">El turno anterior no pasó la evaluación (hace falta confianza de 30 % o más y mínimo 2 estrellas), así que ${CITY.chief.name.split(' ')[0] === 'Sargento' ? 'la sargento' : 'la mayor'} te pidió repetir el día. Hoy tienes otra oportunidad.</div>` : '';
+    return `${prev}${help}<div class="dossier"><div class="dhead">${chiefSVG(C.city)}<div><small>${esc(CITY.chief.role)}</small><b>${esc(CITY.chief.name)}</b></div></div>
       <h2>${esc(P.t)}${P.finale ? ' <span class="pill fin">Gran final</span>' : ''}</h2><p class="brief">“${esc(P.brief)}”</p>
       <div class="facts"><div><small>Turno</small><b>${P.shift === 'tarde' ? 'Tarde · 2:00 p.m.' : 'Noche · 8:00 p.m.'}</b></div><div><small>Clima</small><b>${wxIcon(P.wx === 'random' ? 'seco' : P.wx)} ${wxName}</b></div><div><small>Ritmo</small><b>${P.pace >= 1.2 ? 'Tranquilo' : P.pace >= 1 ? 'Normal' : P.pace >= 0.88 ? 'Movido' : 'Muy pesado'}</b></div>${P.slow ? '<div><small>Vías</small><b>Lentas</b></div>' : ''}${P.dark ? '<div><small>Luz</small><b>Apagón</b></div>' : ''}</div>
       <h3>Metas del día <span class="mute">· cada meta da ${money(150)} y XP extra</span></h3><ul class="goals">${gl.map(g => `<li>${esc(g.t)}</li>`).join('')}</ul>
-      <p class="mute small">Para pasar al día siguiente, la confianza de la gente tiene que terminar en 25 % o más.</p></div>`;
+      <p class="mute small">Para pasar al día siguiente necesitas terminar con la confianza en 30 % o más y sacar mínimo 2 estrellas.</p></div>`;
   }
   if (tab === 'flota') {
     const city = C.city; const rows = C.fleet[city].map((f, i) => ({f, i}));
@@ -2460,35 +2603,38 @@ function hubClick(e) {
   if (b.dataset.buy) { const T = UT[b.dataset.buy]; if (C.money >= T.price) { C.money -= T.price; C.fleet[C.city].push([b.dataset.buy, C.pickBase[C.city + ':' + b.dataset.buy]]); saveCar(); SFX.ok(); toast(CITY.unitNames[b.dataset.buy] + ' comprada', 'ok'); showHub(); } return; }
   if (b.dataset.sell !== undefined) { const i = +b.dataset.sell; const f = C.fleet[C.city][i]; if (!f) return; C.money += Math.round(UT[f[0]].price * 0.5); C.fleet[C.city].splice(i, 1); saveCar(); toast('Unidad vendida'); showHub(); return; }
   if (b.dataset.upg) { const u = UPG.find(x => x.id === b.dataset.upg); if (C.money >= u.price && rankOf(C.xp) >= u.rank && !C.upg.includes(u.id)) { C.money -= u.price; C.upg.push(u.id); ensureGifts(C, C.city); saveCar(); SFX.fanfare(); toast(u.t + ': ¡listo!', 'ok'); showHub(); } return; }
-  if (b.id === 'bDay') { MODE = 'career'; PLAN = planOf(C); C.trust[C.city] = Math.max(C.trust[C.city], 30); startShift(C.fleet[C.city], C.day > 15 ? dayDiff(15, PLAN) : dayDiff(C.day, PLAN), PLAN.shift, PLAN.wx, PLAN); return; }
+  if (b.id === 'bDay') { MODE = 'career'; PLAN = planOf(C); C.trust[C.city] = Math.max(C.trust[C.city], 30); const help = needsHelp(C); if (help) PLAN = {...PLAN, pace: (PLAN.pace || 1) * (failsToday(C) >= 3 ? 1.3 : 1.15), assist: failsToday(C)}; const fleet = help ? C.fleet[C.city].concat(helpUnits(C.city)) : C.fleet[C.city]; startShift(fleet, C.day > 15 ? dayDiff(15, PLAN) : dayDiff(C.day, PLAN), PLAN.shift, PLAN.wx, PLAN); return; }
   if (b.id === 'bHubHome') showHome();
 }
 function careerEnd(R) {
   const C = CAR, P = PLAN, st = S.st; st.saved = S.saved;
   const gl = goalList(P); const ok = gl.map(g => g.f(st)); const nOk = ok.filter(Boolean).length; const all = nOk === gl.length;
   const pay = 400, perf = Math.round(S.score * 0.5), gb = nOk * 150 + (all ? 200 : 0), upkeep = fleetUpkeep(C, C.city);
-  const total = pay + perf + gb - upkeep;
-  const xp = S.score + nOk * 200 + R.stars * 100 + (all ? 250 : 0);
-  const r0 = rankOf(C.xp); C.xp += xp; const r1 = rankOf(C.xp);
+  const fines = st.fail * 100 + st.prankFail * 60 + st.missed * 40;
+  const total = pay + perf + gb - upkeep - fines;
+  const xp = Math.round(S.score * 0.35) + nOk * 250 + R.stars * 150 + (all ? 300 : 0);
+  const passPre = (C.trust[C.city] >= 30 && R.stars >= 2) || (failsToday(C) >= 4 && !S.trustOut);
+  const xpGain = passPre ? xp : Math.round(xp * 0.5);
+  const r0 = rankOf(C.xp); C.xp += xpGain; const r1 = rankOf(C.xp);
   C.money += total;
-  const early = S.t < SHIFT_LEN - 1;
-  if (early) { C.trust[C.city] = S.trust0; C.money -= total; C.xp -= xp; saveCar();
+  const early = S.t < SHIFT_LEN - 1 && !S.trustOut;
+  if (early) { C.trust[C.city] = S.trust0; C.money -= total; C.xp -= xpGain; saveCar();
     R.title = 'Turno incompleto'; R.stars = 1; R.sub = 'Terminaste el turno antes de tiempo: el día no cuenta y lo vuelves a jugar.';
     R.btns = '<button class="btn y go" data-act="hub">Ir a la central</button><button class="btn ghost" data-act="home">Menú principal</button>'; showReport(R); return; }
-  const trust = C.trust[C.city]; const passed = trust >= 25;
-  const entry = {day: Math.min(C.day, 15), extra: C.day > 15, t: P.t, city: C.city, stars: R.stars, score: S.score, goals: nOk, goalsN: gl.length, retry: !passed};
+  const trust = C.trust[C.city]; const passed = (trust >= 30 && R.stars >= 2) || (failsToday(C) >= 4 && !S.trustOut);
+  const entry = {day: Math.min(C.day, 15), extra: C.day > 15, t: P.t, city: C.city, stars: R.stars, nota: R.nota, score: S.score, goals: nOk, goalsN: gl.length, retry: !passed};
   C.hist.push(entry); if (C.hist.length > 60) C.hist.shift();
   let next = '';
   if (C.day > 15) { C.extraPlan = undefined; next = 'Turno extra terminado.'; }
-  else if (passed) { C.lastFail = false; if (C.day === 15) { C.done = true; C.day = 16; next = '¡Terminaste los 15 días!'; } else { C.day++; next = 'Día ' + C.day + ' desbloqueado.'; } }
-  else { C.lastFail = true; C.trust[C.city] = 40; next = 'La confianza quedó por debajo de 25 %: toca repetir el día.'; }
+  else if (passed) { C.lastFail = false; if (C.fails) delete C.fails[C.day]; if (C.day === 15) { C.done = true; C.day = 16; next = '¡Terminaste los 15 días!'; } else { C.day++; next = 'Día ' + C.day + ' desbloqueado.'; } }
+  else { C.lastFail = true; C.fails = C.fails || {}; C.fails[C.day] = (C.fails[C.day] || 0) + 1; C.trust[C.city] = Math.max(C.trust[C.city], 45); next = trust < 30 ? 'La confianza quedó por debajo de 30 %: toca repetir el día.' : 'Con una sola estrella el día no cuenta: toca repetirlo.'; }
   saveCar();
   R.sub = `${S.score.toLocaleString('es-CO')} puntos · ${P.t} · ${CITY.full}`;
   const dT = trust - S.trust0;
   R.extra = `<div class="careerRes">
     <div class="goalsR"><h3>Metas del día</h3>${gl.map((g, i) => `<div class="${ok[i] ? 'ok' : 'no'}"><i>${ok[i] ? '✓' : '✕'}</i><span>${esc(g.t)}</span><em>${esc(g.p(st))}</em></div>`).join('')}</div>
-    <div class="cash"><h3>Presupuesto</h3><div><span>Pago del turno</span><b>${money(pay)}</b></div><div><span>Desempeño</span><b>${money(perf)}</b></div><div><span>Metas cumplidas</span><b>${money(gb)}</b></div><div class="neg"><span>Mantenimiento de la flota</span><b>${money(-upkeep)}</b></div><div class="tot"><span>Total</span><b>${money(total)}</b></div></div>
-    <div class="xpR"><h3>Experiencia</h3><b>+${xp.toLocaleString('es-CO')} XP</b><span>Confianza: ${trust} % (${dT >= 0 ? '+' : ''}${dT})</span>${r1 > r0 ? `<div class="promo">¡Ascenso! Ahora eres <b>${RANKS[r1].n}</b>. Revisa las mejoras nuevas.</div>` : ''}<p class="${passed ? 'okt' : 'badt'}">${next}</p></div></div>`;
+    <div class="cash"><h3>Presupuesto</h3><div><span>Pago del turno</span><b>${money(pay)}</b></div><div><span>Desempeño</span><b>${money(perf)}</b></div><div><span>Metas cumplidas</span><b>${money(gb)}</b></div><div class="neg"><span>Mantenimiento de la flota</span><b>${money(-upkeep)}</b></div>${fines ? `<div class="neg"><span>Multas y demandas</span><b>${money(-fines)}</b></div>` : ''}<div class="tot"><span>Total</span><b>${money(total)}</b></div></div>
+    <div class="xpR"><h3>Experiencia</h3><b>+${xpGain.toLocaleString('es-CO')} XP</b>${xpGain < xp ? '<span> (mitad, porque el día no pasó)</span>' : ''}<span>Confianza: ${trust} % (${dT >= 0 ? '+' : ''}${dT})</span>${r1 > r0 ? `<div class="promo">¡Ascenso! Ahora eres <b>${RANKS[r1].n}</b>. Revisa las mejoras nuevas.</div>` : ''}<p class="${passed ? 'okt' : 'badt'}">${next}</p></div></div>`;
   if (r1 > r0) setTimeout(() => SFX.fanfare(), 300);
   if (!passed) { R.title = 'Hay que repetir el día'; R.stars = Math.min(R.stars, 2); }
   R.btns = C.done && C.day === 16 && !C.seen.end ? '<button class="btn y go" data-act="ending">Ver el final</button>' : '<button class="btn y go" data-act="hub">Ir a la central</button><button class="btn ghost" data-act="home">Menú principal</button>';
@@ -2496,7 +2642,8 @@ function careerEnd(R) {
 }
 function showScene(key, then) {
   const sc = scr(); sc.className = 'screen scene';
-  const lines = key === 'end' && CAR && CAR.kind !== 'story' ? [`Quince días después, ya no eres el nuevo de la central de ${CITIES[CAR.kind].name}.`, `Terminaste como ${RANKS[rankOf(CAR.xp)].n}.`, 'Fin de la carrera... pero las llamadas siguen entrando.'] : STORY[key];
+  const tier = CAR ? endTier(CAR) : 'ok';
+  const lines = key === 'end' && CAR && CAR.kind !== 'story' ? [`Quince días después, ya no eres el nuevo de la central de ${CITIES[CAR.kind].name}.`, `Terminaste como ${RANKS[rankOf(CAR.xp)].n}, con ${careerStars(CAR)} de 75 estrellas.`, tier === 'gold' ? 'Final de oro: la ciudad entera confía en tu voz.' : tier === 'good' ? 'Buen final. Todavía puedes buscar el final de oro.' : 'Final normal. Juega otra vez para llegar al final de oro.'] : key === 'end' ? STORY[tier === 'gold' ? 'endGold' : tier === 'good' ? 'endGood' : 'endOk'] : STORY[key];
   const art = key === 'move' ? ART.plane : key === 'end' ? (CAR && CAR.kind === 'leon' ? ART.leon : ART.surrey) : ART.leon;
   sc.innerHTML = `<div class="sceneIn"><div class="sart">${art}</div><div class="stext">${lines.map((l, i) => `<p style="animation-delay:${0.4 + i * 1.6}s">${esc(l)}</p>`).join('')}</div><button class="btn y" id="scNext" style="animation-delay:${0.6 + lines.length * 1.6}s">Continuar</button></div>`;
   $('#scNext').onclick = () => { SFX.click(); then(); };
@@ -2544,6 +2691,15 @@ showHome();
 requestAnimationFrame(frame);
 window.__dbg = {answer, ask, endCall, autoSend, ignoreEvent, relevantKeys, aidPick, aidOptions, qList, dispatch, selTarget, get PLAN() { return PLAN; }, careerEnd, restoreShift};
 window.__game = {get S() { return S; }, get CAR() { return CAR; }, V, view: (x, y, z) => { V.x = x; V.y = y; V.z = z; dirty = true; }, autoSend: id => autoSend(S.incs.find(i => i.id === id)), spawn: k => spawn(k ? SCEN.find(s => s.k === k) : null), spawnEvent: () => spawnEvent(), step, endShift: () => { S.t = SHIFT_LEN; }, snapshot, loadCity, startFree, showHub, openCareer, timeStatic: () => { const t0 = performance.now(); drawStatic(); return performance.now() - t0; }};
+
+// estrellas de la carrera: la mejor nota de cada día aprobado
+function careerStars(C) { const best = {}; for (const h of C.hist) if (!h.extra && !h.retry) best[h.day] = Math.max(best[h.day] || 0, h.stars); return Object.values(best).reduce((a, b) => a + b, 0); }
+function endTier(C) { const s = careerStars(C); return s >= 62 ? 'gold' : s >= 48 ? 'good' : 'ok'; }
+
+// ayuda cuando un día se repite dos veces: unidades prestadas solo por ese turno
+const failsToday = C => (C.day <= 15 && C.fails && C.fails[C.day]) || 0;
+const needsHelp = C => failsToday(C) >= 2;
+function helpUnits(city) { const firstOf = k => Object.keys(BASES).find(b => BASES[b].k === k && !BASES[b].locked); const one = [['patrulla', firstOf('p')], ['ambulancia', firstOf('a')], ['maquina', firstOf('f')]]; return failsToday(CAR) >= 3 ? one.concat(one) : one; }
 
 </script>
 </body>
