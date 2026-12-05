@@ -2303,7 +2303,7 @@ function restoreShift(snap) {
   loadCity(snap.city); setHome();
   const s = snap.s;
   S = newState([], s.diff, s.shift, s.wx, {dark: s.dark, slow: s.slow, mods: s.mods});
-  Object.assign(S, {script: s.script || [], t: s.t, score: s.score, saved: s.saved, lost: s.lost, nextSpawn: Math.max(4, s.nextSpawn), ids: s.ids, trust0: s.trust0, st: s.st, log: s.log, sel: s.sel});
+  Object.assign(S, {script: s.script || [], t: s.t, score: s.score, saved: s.saved, lost: s.lost, nextSpawn: Math.max(4, s.nextSpawn), ids: s.ids, trust0: s.trust0, st: Object.assign({}, S.st, s.st), log: s.log, sel: s.sel});
   S.units = snap.units.map(u => ({...u, pts: null, seg: 0, off: 0}));
   for (const d of snap.incs) {
     let inc;
